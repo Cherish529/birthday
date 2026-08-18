@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 生日快乐！致狮子座的你</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1030 40%, #2a1508 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ========== 背景星星 ========== */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: starFloat linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes starFloat {
+            0% { transform: translateY(105vh) scale(0.3); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        .star.twinkle {
+            animation-name: starTwinkle;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.6); }
+            50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 20px 4px rgba(255, 215, 0, 0.8); }
+        }
+
+        /* ========== 烟花 Canvas ========== */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* ========== 彩带雨 Canvas ========== */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        /* ========== 鼠标光斑 ========== */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 165, 0, 0.15), transparent 70%);
+            pointer-events: none;
+            z-index: 4;
+            transform: translate(-50%, -50%);
+            transition: left 0.15s ease-out, top 0.15s ease-out;
+        }
+
+        /* ========== 主容器 ========== */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ========== 英雄区 ========== */
+        .hero {
+            text-align: center;
+            padding: 70px 20px 50px;
+            margin-bottom: 40px;
+        }
+
+        .leo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 28px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 50px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            animation: badgeGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes badgeGlow {
+            from { box-shadow: 0 0 15px rgba(255, 215, 0, 0.2); }
+            to { box-shadow: 0 0 35px rgba(255, 215, 0, 0.6); }
+        }
+
+        .leo-symbol {
+            font-size: 2rem;
+            animation: spinSlow 8s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .leo-text {
+            font-size: 1.1rem;
+            color: #ffd700;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ffaa00, #ff6b35, #ffd700);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite, titleFloat 3s ease-in-out infinite;
+            margin-bottom: 20px;
+            letter-spacing: 6px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.6rem;
+            color: #e8c87a;
+            margin-bottom: 35px;
+            min-height: 2.4rem;
+            letter-spacing: 3px;
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            height: 1.4rem;
+            background: #ffd700;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .date-badge {
+            display: inline-block;
+            padding: 12px 35px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid #ffd700;
+            border-radius: 30px;
+            font-size: 1.25rem;
+            color: #ffd700;
+            backdrop-filter: blur(10px);
+            letter-spacing: 3px;
+            animation: pulseBorder 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseBorder {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.7); transform: scale(1.05); }
+        }
+
+        /* ========== 区块通用 ========== */
+        .section {
+            margin-bottom: 90px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 45px;
+            color: #ffd700;
+            letter-spacing: 4px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            border-radius: 2px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #8a7a5a;
+            font-size: 0.95rem;
+            margin-top: -25px;
+            margin-bottom: 40px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+        .reveal-delay-4 { transition-delay: 0.6s; }
+
+        /* ========== 祝福卡片 ========== */
+        .blessing-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 20px;
+            padding: 45px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .blessing-card::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -60%;
+            width: 220%;
+            height: 220%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 215, 0, 0.08) 50%, transparent 60%);
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-120%) rotate(45deg); }
+            100% { transform: translateX(120%) rotate(45deg); }
+        }
+
+        .sparkles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparklePop 3s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes sparklePop {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            30% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 12px 2px rgba(255, 215, 0, 0.7); }
+            60% { opacity: 0; transform: scale(0.3); }
+        }
+
+        .blessing-text {
+            font-size: 1.3rem;
+            line-height: 2.1;
+            color: #e8e0d0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .blessing-text .highlight {
+            color: #ffd700;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .blessing-text .highlight::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 100%;
+            height: 40%;
+            background: rgba(255, 215, 0, 0.15);
+            z-index: -1;
+            border-radius: 3px;
+        }
+
+        .cake-emoji {
+            display: inline-block;
+            font-size: 2.5rem;
+            animation: cakeDance 2.5s ease-in-out infinite;
+        }
+
+        @keyframes cakeDance {
+            0%, 100% { transform: rotate(-8deg) translateY(0); }
+            25% { transform: rotate(8deg) translateY(-8px); }
+            50% { transform: rotate(-6deg) translateY(0); }
+            75% { transform: rotate(6deg) translateY(-5px); }
+        }
+
+        /* ========== 切蛋糕互动 ========== */
+        .cake-section {
+            text-align: center;
+        }
+
+        .cake-stage {
+            display: inline-block;
+            position: relative;
+            padding: 40px 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            user-select: none;
+        }
+
+        .cake-stage:hover {
+            box-shadow: 0 20px 60px rgba(255, 165, 0, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .cake-big {
+            font-size: 7rem;
+            display: inline-block;
+            transition: transform 0.3s;
+            filter: drop-shadow(0 15px 30px rgba(255, 165, 0, 0.4));
+        }
+
+        .cake-stage:hover .cake-big {
+            transform: scale(1.08);
+        }
+
+        .flame {
+            position: absolute;
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(circle at 50% 80%, #fff7ae, #ffaa00 60%, #ff5500);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transform-origin: 50% 100%;
+            animation: flameFlicker 0.3s ease-in-out infinite alternate;
+            transition: all 0.5s ease;
+        }
+
+        .flame::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: radial-gradient(circle, #fff, #ffd700);
+            border-radius: 50%;
+            filter: blur(1px);
+        }
+
+        @keyframes flameFlicker {
+            0% { transform: scaleY(1) rotate(-3deg); }
+            100% { transform: scaleY(1.2) rotate(3deg); }
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: scale(0.1);
+        }
+
+        .cake-hint {
+            margin-top: 20px;
+            color: #8a7a5a;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .cake-message {
+            margin-top: 25px;
+            font-size: 1.5rem;
+            color: #ffd700;
+            font-weight: 700;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .cake-message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ========== 狮子座性格卡 ========== */
+        .trait-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            padding: 10px;
+        }
+
+        .trait-card {
+            perspective: 800px;
+            height: 170px;
+            cursor: pointer;
+        }
+
+        .trait-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .trait-card:hover .trait-inner,
+        .trait-card.flipped .trait-inner {
+            transform: rotateY(180deg);
+        }
+
+        .trait-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+        }
+
+        .trait-front .trait-emoji {
+            font-size: 3rem;
+            animation: traitBounce 2.5s ease-in-out infinite;
+        }
+
+        .trait-front .trait-name {
+            font-size: 1.2rem;
+            color: #ffd700;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .trait-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 107, 53, 0.15));
+            border-color: #ffd700;
+        }
+
+        .trait-back .trait-desc {
+            font-size: 0.95rem;
+            color: #f0e6d0;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        @keyframes traitBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ========== 时间线 ========== */
+        .timeline {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, transparent, #ffd700, #ff6b35, transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 28px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -8px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -8px;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 215, 0, 1); }
+        }
+
+        .timeline-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px 25px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 165, 0, 0.2);
+            border-color: #ffd700;
+        }
+
+        .timeline-year {
+            font-size: 1.1rem;
+            color: #ffd700;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .timeline-title {
+            font-size: 1.05rem;
+            color: #fff;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: #a89a7a;
+            line-height: 1.6;
+        }
+
+        /* ========== 好运签 ========== */
+        .fortune-section {
+            text-align: center;
+        }
+
+        .gift-box {
+            display: inline-block;
+            font-size: 6rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+            animation: giftFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 15px 30px rgba(255, 165, 0, 0.35));
+        }
+
+        .gift-box:hover {
+            transform: scale(1.15) rotate(-8deg);
+        }
+
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .gift-box.shaking {
+            animation: giftShake 0.6s ease;
+        }
+
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0); }
+            20% { transform: rotate(-15deg); }
+            40% { transform: rotate(15deg); }
+            60% { transform: rotate(-10deg); }
+            80% { transform: rotate(10deg); }
+        }
+
+        .fortune-result {
+            margin: 30px auto 0;
+            max-width: 500px;
+            min-height: 80px;
+            padding: 25px 35px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            color: #ffe9a8;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .fortune-result.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .fortune-result::before {
+            content: '✨';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 1.5rem;
+            animation: spinSlow 4s linear infinite;
+        }
+
+        .fortune-count {
+            margin-top: 15px;
+            color: #8a7a5a;
+            font-size: 0.9rem;
+        }
+
+        /* ========== 默契大考验 ========== */
+        .quiz-board {
+            max-width: 680px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+        }
+
+        .quiz-question {
+            margin-bottom: 28px;
+        }
+
+        .quiz-q-text {
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .quiz-q-text .q-num {
+            color: #ffd700;
+            margin-right: 6px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 13px 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            color: #e8e0d0;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .quiz-option:hover:not(.locked) {
+            border-color: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 165, 0, 0.2);
+        }
+
+        .quiz-option.correct {
+            background: rgba(76, 217, 100, 0.2);
+            border-color: #4cd964;
+            color: #8ff0a4;
+            animation: quizPop 0.4s ease;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(255, 59, 48, 0.15);
+            border-color: #ff3b30;
+            color: #ff8a80;
+            animation: quizShake 0.4s ease;
+        }
+
+        .quiz-option.locked {
+            cursor: default;
+        }
+
+        @keyframes quizPop {
+            0% { transform: scale(0.9); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes quizShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .quiz-result {
+            display: none;
+            text-align: center;
+            padding: 20px 0 10px;
+            border-top: 1px solid rgba(255, 215, 0, 0.15);
+            margin-top: 10px;
+        }
+
+        .quiz-result.show {
+            display: block;
+            animation: messageIn 0.6s ease;
+        }
+
+        .quiz-score {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-bottom: 8px;
+        }
+
+        .quiz-rank {
+            font-size: 1.35rem;
+            color: #e8e0d0;
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+        }
+
+        .quiz-retry {
+            padding: 12px 35px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border: none;
+            border-radius: 30px;
+            color: #1a1030;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            font-family: inherit;
+        }
+
+        .quiz-retry:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(255, 165, 0, 0.5);
+        }
+
+        /* ========== 留言板 ========== */
+        .message-board {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+        }
+
+        .message-form {
+            margin-bottom: 40px;
+        }
+
+        .message-form textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 215, 0, 0.25);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1rem;
+            resize: vertical;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .message-form textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+        }
+
+        .message-form button {
+            margin-top: 15px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border: none;
+            border-radius: 30px;
+            color: #1a1030;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-form button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .message-form button:hover::after {
+            left: 100%;
+        }
+
+        .message-form button:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(255, 165, 0, 0.5);
+        }
+
+        .message-form button:active {
+            transform: scale(0.97);
+        }
+
+        .messages-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .messages-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 0, 0.3);
+            border-radius: 3px;
+        }
+
+        .message-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #ffd700;
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            animation: messageIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateX(-30px) scale(0.95); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        .message-main {
+            flex: 1;
+        }
+
+        .message-item .text {
+            color: #e8e0d0;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .message-item .time {
+            color: #8a7a5a;
+            font-size: 0.85rem;
+        }
+
+        .message-delete {
+            background: none;
+            border: none;
+            color: #6a5a3a;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .message-delete:hover {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.15);
+            transform: rotate(90deg);
+        }
+
+        .messages-empty {
+            text-align: center;
+            color: #6a5a3a;
+            padding: 30px;
+            font-size: 1rem;
+        }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8a7a5a;
+            border-top: 1px solid rgba(255, 215, 0, 0.15);
+        }
+
+        .footer .heart {
+            color: #ff6b35;
+            display: inline-block;
+            animation: beat 1s ease infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.3); }
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.6rem;
+                letter-spacing: 3px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .blessing-card {
+                padding: 25px;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .cake-big {
+                font-size: 5rem;
+            }
+
+            .gift-box {
+                font-size: 5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                width: 100%;
+                left: 0;
+                padding-left: 55px;
+                padding-right: 10px;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 12px;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景星星 -->
+    <div class="stars-bg" id="starsBg"></div>
+
+    <!-- 烟花 Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- 彩带 Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- 鼠标光斑 -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 英雄区 -->
+        <div class="hero">
+            <div class="leo-badge reveal">
+                <span class="leo-symbol">♌</span>
+                <span class="leo-text">LEO · 狮子座</span>
+            </div>
+            <h1 class="reveal reveal-delay-1">🎂 生日快乐</h1>
+            <p class="subtitle reveal reveal-delay-2" id="typewriter"></p>
+            <div class="date-badge reveal reveal-delay-3">8月11日 · 狮子座的闪耀之日 ✨</div>
+        </div>
+
+        <!-- 生日祝福 -->
+        <div class="section">
+            <h2 class="section-title reveal">💌 生日祝福</h2>
+            <div class="blessing-card reveal" id="blessingCard">
+                <div class="sparkles" id="sparkles"></div>
+                <div class="blessing-text" id="blessingText">
+                    <p style="font-size:1.5rem; font-weight:700; color:#ffd700; margin-bottom:1.2em;">To Julie：</p>
+                    <p>19岁生日快乐！记得去年初相识时还觉得彼此的生日是很漫长的节点，要走过很多磨合与争吵才能抵达，所幸在不可抗力将我们分开之前，我们平安到岸。</p>
+                    <br>
+                    <p>假如让我选择什么寄给你，我会选择一片海蓝。</p>
+                    <br>
+                    <p>年轻的、自由的，永恒与永恒之间，如谜题一般诞生的。比之说那是色彩，不妨说是一种力量，海水送给大地和生命的实体。海蓝上，帆与浪相撞、分离，溅起的泡沫，是上一个冬天落在大海上的雪。它们都去了哪，消融向何处，无人知晓。我们知道的，是一带漫长的褐色暗礁，拔地而起的群山，高歌的雨燕，方生方死的惊涛骇浪，那一切闪烁着动人又灿烂的金色阳光，是每一个夏季热烈的献礼。你出生在这么一个灿烂的日子，这是生命赋予的恩赐；而与你相遇，则是我的幸运。</p>
+                    <br>
+                    <p>友谊的珍贵之处，在于加深孤独的重量，而非分担孤独。一个人只有明生命个体的孤独，才可能在贫瘠的土壤上种植花园。孤独始终是人们面对自我生命时的思量，而非是在喧嚣中的奔波与迷失。</p>
+                    <br>
+                    <p>我很少为人庆祝生命的诞辰，也很少认真自己过生日，因为思考生命怎样到来的意义，实在是太繁琐费解。而今我逐渐地、慢慢地明了，“活”只是宇宙给予我们生命的实体，要我们去作为热和亮的光源，去填充漆黑的时间和空间。这是比较浪漫和乐观的说法。而简单了说，我们不过是时间与空间之的尘埃，宇宙的广阔和辽远，足以让我们流浪地活，自在地活，浮浮沉沉地活，甚至作为一颗星星活。灰尘最后都会离去，不会留下任何痕迹。但因为你的存在，我始终愿意去相信浪漫和乐观。在年轻的时候，人应该去看到生命、发现生命。</p>
+                    <br>
+                    <p>你降临在夏天与秋天交换花环的日子，这段日子里所有生命都变得更为野蛮和蓬勃。夏与秋之间横亘着一个灼热的、磅礴的、纵情的季节，万物都达到了鼎盛，你我也如是。我们是鲜活的、也是伤心的，最盛大的、也是最颓败的。我们在这里年轻地活了许多次，又死了许多次。很多时候，我们是从未活过、也从未死过的，你为我带来了多一份生命的质感和重量。在你这至关重要的一年，我希望将这一切，用自己拙劣的笔带给你，作为特殊的礼物。</p>
+                    <br>
+                    <p>这一年将是你去看天空的一年。我非常喜欢海明威在《丧钟为谁而鸣》里写过的一句话，“他抬起头，此时的天空，蔚蓝，高远，清澈，空无一物。”我想也许未来于你也是如此。它寥廓而广袤，但是一无所有，一切需要你自己去探寻；它并不纯净，时时诞生着孕风云、暴风雨，等待着用风和雪将年轻人洗礼。你在其中遭遇爱情、挫折、苦难、喜悦，和很多收获累累的时刻；你也许会迷惘、彷徨，也许会坚定、明亮，前路蕴藏着无数坎坷和无数希望，复杂得令人憧憬。但愿我们的生命也必将在年轻时获得，而不是迷失和流亡。“或许在未来的某个节点，我会变成一个你觉得面熟的人，这份友谊会得到另一种形式的连接。或许你会在街上遇见另一个我，一直回头看，却想不起是谁。”</p>
+                    <br>
+                    <p>我期待着我们的再次相见，就像两个老朋友在街上偶遇，然后相谈甚欢，亦或者相顾无言，却在相视时早已默契。而今，在这茂盛的、生长的年纪，只希望你在启程中拋却重担、收获累累，愿你被生命和世界善待。这时，窗外的阳光非常灿烂，天空像海一样蓝，我希望在信的另一端，你也被如此慷慨照耀着。</p>
+                    <br>
+                    <p style="text-align: right; color: #ffd700;">—— Celestia，2026年8月11日</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 切蛋糕互动 -->
+        <div class="section cake-section">
+            <h2 class="section-title reveal">🎂 吹蜡烛啦</h2>
+            <p class="section-sub reveal">点击蛋糕，帮她吹灭蜡烛许个愿吧</p>
+            <div class="cake-stage reveal" id="cakeStage">
+                <span class="flame" style="top: 12%; left: 34%;"></span>
+                <span class="flame" style="top: 12%; left: 50%; animation-delay: 0.1s;"></span>
+                <span class="flame" style="top: 12%; left: 66%; animation-delay: 0.2s;"></span>
+                <span class="cake-big">🎂</span>
+                <div class="cake-message" id="cakeMessage">🎉 生日快乐！愿望一定实现！🎉</div>
+            </div>
+        </div>
+
+        <!-- 狮子座性格卡 -->
+        <div class="section">
+            <h2 class="section-title reveal">🦁 狮子座的她</h2>
+            <p class="section-sub reveal">悬停或点击卡片，翻面看看她的特质</p>
+            <div class="trait-grid">
+                <div class="trait-card reveal">
+                    <div class="trait-inner">
+                        <div class="trait-face trait-front"><span class="trait-emoji">🔥</span><span class="trait-name">热情似火</span></div>
+                        <div class="trait-face trait-back"><div class="trait-desc">对朋友永远真诚热烈，是人群中的小太阳</div></div>
+                    </div>
+                </div>
+                <div class="trait-card reveal reveal-delay-1">
+                    <div class="trait-inner">
+                        <div class="trait-face trait-front"><span class="trait-emoji">👑</span><span class="trait-name">天生主角</span></div>
+                        <div class="trait-face trait-back"><div class="trait-desc">自带女王气场，走到哪里都是焦点</div></div>
+                    </div>
+                </div>
+                <div class="trait-card reveal reveal-delay-2">
+                    <div class="trait-inner">
+                        <div class="trait-face trait-front"><span class="trait-emoji">🦁</span><span class="trait-name">勇敢无畏</span></div>
+                        <div class="trait-face trait-back"><div class="trait-desc">认定的事就全力以赴，从不轻言放弃</div></div>
+                    </div>
+                </div>
+                <div class="trait-card reveal reveal-delay-3">
+                    <div class="trait-inner">
+                        <div class="trait-face trait-front"><span class="trait-emoji">💛</span><span class="trait-name">大方仗义</span></div>
+                        <div class="trait-face trait-back"><div class="trait-desc">朋友有难第一个冲上去，讲义气第一名</div></div>
+                    </div>
+                </div>
+                <div class="trait-card reveal reveal-delay-4">
+                    <div class="trait-inner">
+                        <div class="trait-face trait-front"><span class="trait-emoji">✨</span><span class="trait-name">自信发光</span></div>
+                        <div class="trait-face trait-back"><div class="trait-desc">永远相信自己，活成别人羡慕的样子</div></div>
+                    </div>
+                </div>
+                <div class="trait-card reveal">
+                    <div class="trait-inner">
+                        <div class="trait-face trait-front"><span class="trait-emoji">🌞</span><span class="trait-name">温暖治愈</span></div>
+                        <div class="trait-face trait-back"><div class="trait-desc">看起来酷酷的，其实比谁都温柔细腻</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 回忆时间线 -->
+        <div class="section">
+            <h2 class="section-title reveal">📖 我们的故事</h2>
+            <p class="section-sub reveal">从初识到如今，每一个节点都值得纪念</p>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2025.11.16</div>
+                        <div class="timeline-title">💫 初识</div>
+                        <div class="timeline-desc">那天的光轻盈又肿胀</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-1">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2025.12.14</div>
+                        <div class="timeline-title">🤝 相熟</div>
+                        <div class="timeline-desc">“我们两个应该单独出来喝”</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-2">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2026.01.16</div>
+                        <div class="timeline-title">🌦 小插曲</div>
+                        <div class="timeline-desc">虽然得到了光速解决？</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-3">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2026.03.08</div>
+                        <div class="timeline-title">🔥 升温</div>
+                        <div class="timeline-desc">第一次做自己的小小策划有你在身边！</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-4">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2026.05.29</div>
+                        <div class="timeline-title">🎂 我的生日</div>
+                        <div class="timeline-desc">5月30号的日出漂亮吗😋</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2026.06.10</div>
+                        <div class="timeline-title">✈️ 初次同行</div>
+                        <div class="timeline-desc">两个人也是吃爽了</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-1">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2026.07.21</div>
+                        <div class="timeline-title">🏆 并肩作战</div>
+                        <div class="timeline-desc">广东省评委你最好对我们好点</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-2">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <div class="timeline-year">2026.08.11</div>
+                        <div class="timeline-title">🎉 Julie的生日</div>
+                        <div class="timeline-desc">希望以后的每个生日，无论你我，彼此常在</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 好运签 -->
+        <div class="section fortune-section">
+            <h2 class="section-title reveal">🎁 抽取今日好运</h2>
+            <p class="section-sub reveal">点一下礼物盒，送她一句专属祝福</p>
+            <div class="gift-box reveal" id="giftBox">🎁</div>
+            <div class="fortune-result" id="fortuneResult"></div>
+            <div class="fortune-count" id="fortuneCount"></div>
+        </div>
+
+        <!-- 默契大考验 -->
+        <div class="section">
+            <h2 class="section-title reveal">💞 我们的默契</h2>
+            <p class="section-sub reveal">关于我们的故事，你都记得吗？</p>
+            <div class="quiz-board reveal">
+                <div id="quizQuestions"></div>
+                <div class="quiz-result" id="quizResult">
+                    <div class="quiz-score" id="quizScore"></div>
+                    <div class="quiz-rank" id="quizRank"></div>
+                    <button class="quiz-retry" onclick="resetQuiz()">再试一次 🔄</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 留言板 -->
+        <div class="section">
+            <h2 class="section-title reveal">💬 祝福留言板</h2>
+            <p class="section-sub reveal">写下你的祝福，她会看到的（留言可点击 ✕ 删除）</p>
+            <div class="message-board reveal">
+                <div class="message-form">
+                    <textarea id="messageInput" placeholder="写下你的祝福..."></textarea>
+                    <button onclick="addMessage()">发送祝福 ✨</button>
+                </div>
+                <div class="messages-list" id="messagesList"></div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer reveal">
+            <p>用 <span class="heart">❤</span> 制作 | 致最闪耀的狮子座 ♌</p>
+        </div>
+    </div>
+
+    <script>
+        /* ========== 1. 背景星星 ========== */
+        function createStars() {
+            const container = document.getElementById('starsBg');
+            for (let i = 0; i < 30; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = 3 + Math.random() * 6;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDuration = (8 + Math.random() * 10) + 's';
+                star.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(star);
+            }
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star twinkle';
+                const size = 2 + Math.random() * 4;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = (2 + Math.random() * 4) + 's';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        /* ========== 2. 烟花 ========== */
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let fireworks = [];
+
+        /* ========== 3. 彩带雨 ========== */
+        const cfCanvas = document.getElementById('confettiCanvas');
+        const cfCtx = cfCanvas.getContext('2d');
+        let confetti = [];
+
+        function resizeCanvas() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+            cfCanvas.width = window.innerWidth;
+            cfCanvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function createFirework(x, y) {
+            const colors = ['#ffd700', '#ffaa00', '#ff6b35', '#fff3c4', '#ff8c00'];
+            const particles = [];
+            const count = 60;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count;
+                const speed = 2 + Math.random() * 5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: 0.012 + Math.random() * 0.015,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: 2 + Math.random() * 2.5
+                });
+            }
+            fireworks.push({ particles, age: 0 });
+        }
+
+        function animateFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            if (Math.random() < 0.03 && fireworks.length < 5) {
+                createFirework(Math.random() * fwCanvas.width, Math.random() * fwCanvas.height * 0.5);
+            }
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const fw = fireworks[i];
+                fw.age++;
+                let alive = false;
+                for (const p of fw.particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.05;
+                    p.life -= p.decay;
+                    if (p.life > 0) {
+                        alive = true;
+                        fwCtx.globalAlpha = Math.max(0, p.life);
+                        fwCtx.beginPath();
+                        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        fwCtx.fillStyle = p.color;
+                        fwCtx.shadowColor = p.color;
+                        fwCtx.shadowBlur = 8;
+                        fwCtx.fill();
+                    }
+                }
+                fwCtx.globalAlpha = 1;
+                fwCtx.shadowBlur = 0;
+                if (!alive || fw.age > 200) fireworks.splice(i, 1);
+            }
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+        /* ========== 3. 彩带雨 ========== */
+
+        function confettiBurst() {
+            const colors = ['#ffd700', '#ffaa00', '#ff6b35', '#fff3c4', '#ff8c00', '#e94560', '#ffd700'];
+            for (let i = 0; i < 150; i++) {
+                confetti.push({
+                    x: Math.random() * cfCanvas.width,
+                    y: -20 - Math.random() * cfCanvas.height * 0.5,
+                    w: 6 + Math.random() * 8,
+                    h: 8 + Math.random() * 12,
+                    vy: 2 + Math.random() * 4,
+                    vx: -1.5 + Math.random() * 3,
+                    rot: Math.random() * Math.PI * 2,
+                    vr: -0.15 + Math.random() * 0.3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1
+                });
+            }
+        }
+
+        function animateConfetti() {
+            cfCtx.clearRect(0, 0, cfCanvas.width, cfCanvas.height);
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.rot += c.vr;
+                c.life -= 0.004;
+                if (c.y > cfCanvas.height + 30 || c.life <= 0) {
+                    confetti.splice(i, 1);
+                    continue;
+                }
+                cfCtx.save();
+                cfCtx.translate(c.x, c.y);
+                cfCtx.rotate(c.rot);
+                cfCtx.globalAlpha = Math.max(0, c.life);
+                cfCtx.fillStyle = c.color;
+                cfCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                cfCtx.restore();
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        // 点击页面放烟花 + 少量彩带
+        document.addEventListener('click', (e) => {
+            createFirework(e.clientX, e.clientY);
+        });
+
+        /* ========== 4. 鼠标光斑 ========== */
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        /* ========== 5. 打字机 ========== */
+        const typeText = '致最酷飒的你 · 愿你光芒万丈 ✨';
+        const typeEl = document.getElementById('typewriter');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex <= typeText.length) {
+                typeEl.innerHTML = typeText.substring(0, charIndex) + '<span class="cursor-blink"></span>';
+                charIndex++;
+                setTimeout(typeWriter, 80);
+            }
+        }
+        setTimeout(typeWriter, 1200);
+
+        /* ========== 6. 滚动入场 ========== */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* ========== 7. 祝福卡片火花 ========== */
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            for (let i = 0; i < 20; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'sparkle-dot';
+                dot.style.left = Math.random() * 100 + '%';
+                dot.style.top = Math.random() * 100 + '%';
+                dot.style.animationDelay = Math.random() * 3 + 's';
+                dot.style.animationDuration = (2 + Math.random() * 3) + 's';
+                container.appendChild(dot);
+            }
+        }
+        createSparkles();
+
+        // 祝福卡片 3D 跟随
+        const blessingCard = document.getElementById('blessingCard');
+        blessingCard.addEventListener('mousemove', (e) => {
+            const rect = blessingCard.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            blessingCard.style.transform = `perspective(1200px) rotateY(${x * 6}deg) rotateX(${y * -6}deg)`;
+        });
+        blessingCard.addEventListener('mouseleave', () => {
+            blessingCard.style.transform = '';
+        });
+
+        /* ========== 8. 切蛋糕 ========== */
+        const cakeStage = document.getElementById('cakeStage');
+        const cakeMessage = document.getElementById('cakeMessage');
+        let cakeBlown = false;
+
+        cakeStage.addEventListener('click', () => {
+            if (cakeBlown) return;
+            cakeBlown = true;
+            document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
+            // 停顿一下再放烟花彩带
+            setTimeout(() => {
+                createFirework(window.innerWidth / 2, window.innerHeight / 3);
+                setTimeout(() => createFirework(window.innerWidth * 0.3, window.innerHeight * 0.4), 300);
+                setTimeout(() => createFirework(window.innerWidth * 0.7, window.innerHeight * 0.4), 600);
+                confettiBurst();
+                cakeMessage.classList.add('show');
+            }, 600);
+        });
+
+        /* ========== 9. 性格卡翻转 ========== */
+        document.querySelectorAll('.trait-card').forEach(card => {
+            card.addEventListener('click', () => card.classList.toggle('flipped'));
+        });
+
+        /* ========== 10. 好运签 ========== */
+        const fortunes = [
+            '你笑起来的时候，全世界的星星都亮了 ✨',
+            '狮子座的你，天生就该闪闪发光！🦁',
+            '你的酷，是刻在骨子里的帅 😎',
+            '认识你之后，我的快乐阈值都变高了！',
+            '别人追光，而你本身就是光 🌟',
+            '愿你永远做自己，永远有人爱 ❤',
+            '你的自信，是最好看的妆容 💄',
+            '今天你是主角，全世界给你让路 🎉',
+            '好运正在赶来的路上，签收一下 🚀',
+            '愿你所愿皆所得，所行皆坦途 🛤'
+        ];
+        let fortuneCount = 0;
+        const giftBox = document.getElementById('giftBox');
+        const fortuneResult = document.getElementById('fortuneResult');
+        const fortuneCountEl = document.getElementById('fortuneCount');
+
+        giftBox.addEventListener('click', () => {
+            giftBox.classList.remove('shaking');
+            void giftBox.offsetWidth; // 重新触发动画
+            giftBox.classList.add('shaking');
+            fortuneResult.classList.remove('show');
+
+            setTimeout(() => {
+                const f = fortunes[Math.floor(Math.random() * fortunes.length)];
+                fortuneResult.textContent = f;
+                fortuneResult.classList.add('show');
+                fortuneCount++;
+                fortuneCountEl.textContent = `已抽取 ${fortuneCount} 次好运`;
+                createFirework(window.innerWidth / 2, window.innerHeight * 0.6);
+            }, 550);
+        });
+
+        /* ========== 11. 我们的默契 ========== */
+        const quizData = [
+            { q: '我们第一次见面的地点是？', options: ['海底捞', '阿龙烧烤', 'lost', '北理工'], answer: 0 },
+            { q: '朱老师第一次想和我成为好朋友的契机？', options: ['圣诞节一起拍照', '肆礼酒馆的聊天', '在北师珠吃火锅', '军训时晚上聚餐'], answer: 1 },
+            { q: '上学期开学时Julie送了我一个小礼物？', options: ['香槟酒杯', '毛绒花束', '陶瓷小花', '比格多栋斗篷'], answer: 2 },
+            { q: '上学期我们约定每周去骑车，最常去的地方是？', options: ['北理工', '二期小吃摊', '宝龙', '北师珠'], answer: 3 },
+            { q: '我们第一次“调研”去了哪里？', options: ['上海', '长沙', '重庆', '广州'], answer: 1 },
+            { q: '我老是把Julie认错成哪里人？', options: ['蚌埠', '合肥', '黄山', '芜湖'], answer: 0 },
+            { q: '和Julie老师一致认同的天菜？', options: ['卷毛', '黑长直', '大波浪', '公主切'], answer: 2 },
+            { q: '我们约饭吃的最多的是？', options: ['海底捞', '阿龙', '北理对面一条街', '潮汕牛肉火锅'], answer: 3 },
+            { q: '我过生那天两个人蒙在被子里看什么？', options: ['小马宝莉', '飞天小女警', '吊带袜天使', '变形金刚'], answer: 0 },
+            { q: '下次我们见面会是在？', options: ['水族馆', '摩天轮', 'HOME', 'BNBU'], answer: 3 }
+        ];
+
+        let quizScore = 0;
+        let quizAnswered = 0;
+
+        function buildQuiz() {
+            const container = document.getElementById('quizQuestions');
+            container.innerHTML = '';
+            quizData.forEach((item, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'quiz-question';
+                qDiv.innerHTML = `
+                    <div class="quiz-q-text"><span class="q-num">Q${idx + 1}</span>${item.q}</div>
+                    <div class="quiz-options">
+                        ${item.options.map((opt, oi) => `<button class="quiz-option" data-q="${idx}" data-opt="${oi}">${opt}</button>`).join('')}
+                    </div>`;
+                container.appendChild(qDiv);
+            });
+            document.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.addEventListener('click', () => handleAnswer(btn));
+            });
+        }
+
+        function handleAnswer(btn) {
+            const qIdx = +btn.dataset.q;
+            const optIdx = +btn.dataset.opt;
+            const question = quizData[qIdx];
+            const allBtns = btn.parentElement.querySelectorAll('.quiz-option');
+            if (allBtns[0].classList.contains('locked')) return;
+
+            allBtns.forEach(b => b.classList.add('locked'));
+            if (optIdx === question.answer) {
+                btn.classList.add('correct');
+                quizScore++;
+            } else {
+                btn.classList.add('wrong');
+                allBtns[question.answer].classList.add('correct');
+            }
+            quizAnswered++;
+
+            if (quizAnswered === quizData.length) showQuizResult();
+        }
+
+        function showQuizResult() {
+            document.getElementById('quizScore').textContent = `${quizScore} / ${quizData.length}`;
+            let rank;
+            if (quizScore === quizData.length) rank = '💯 天生一对！我们的默契无人能敌';
+            else if (quizScore >= 8) rank = '🌟 默契满分！一起走过的日子都记得';
+            else if (quizScore >= 6) rank = '💛 默契不错！再重温一下我们的故事吧';
+            else rank = '🍀 有空再一起回忆我们的点点滴滴';
+            document.getElementById('quizRank').textContent = rank;
+            document.getElementById('quizResult').classList.add('show');
+
+            if (quizScore >= 8) {
+                confettiBurst();
+                createFirework(window.innerWidth / 2, window.innerHeight / 3);
+                setTimeout(() => createFirework(window.innerWidth * 0.4, window.innerHeight * 0.4), 400);
+                setTimeout(() => createFirework(window.innerWidth * 0.6, window.innerHeight * 0.4), 800);
+            }
+        }
+
+        function resetQuiz() {
+            quizScore = 0;
+            quizAnswered = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            buildQuiz();
+        }
+
+        /* ========== 12. 留言板 ========== */
+        function addMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text) {
+                alert('请输入祝福内容');
+                return;
+            }
+            const list = document.getElementById('messagesList');
+            const empty = list.querySelector('.messages-empty');
+            if (empty) empty.remove();
+
+            const now = new Date();
+            const time = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+            const item = document.createElement('div');
+            item.className = 'message-item';
+            item.innerHTML = `
+                <div class="message-main">
+                    <div class="text">${escapeHtml(text)}</div>
+                    <div class="time">${time}</div>
+                </div>
+                <button class="message-delete" onclick="deleteMessage(this)" title="删除">✕</button>
+            `;
+            list.insertBefore(item, list.firstChild);
+            input.value = '';
+            saveMessages();
+            createFirework(window.innerWidth / 2, window.innerHeight / 3);
+        }
+
+        function deleteMessage(btn) {
+            const item = btn.closest('.message-item');
+            item.style.transition = 'all 0.3s ease';
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(30px)';
+            setTimeout(() => {
+                item.remove();
+                saveMessages();
+                checkEmpty();
+            }, 300);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function saveMessages() {
+            const list = document.getElementById('messagesList');
+            localStorage.setItem('birthdayMessages_v2', list.innerHTML);
+        }
+
+        function checkEmpty() {
+            const list = document.getElementById('messagesList');
+            if (!list.children.length) {
+                list.innerHTML = '<div class="messages-empty">还没有留言，来写第一句祝福吧 💛</div>';
+            }
+        }
+
+        function loadMessages() {
+            const saved = localStorage.getItem('birthdayMessages_v2');
+            const list = document.getElementById('messagesList');
+            if (saved && saved.trim()) {
+                list.innerHTML = saved;
+            } else {
+                checkEmpty();
+            }
+        }
+
+        /* ========== 初始化 ========== */
+        createStars();
+        loadMessages();
+        buildQuiz();
+    </script>
+</body>
+</html>
